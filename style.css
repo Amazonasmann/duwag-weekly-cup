@@ -123,6 +123,19 @@ dialog{padding:18px 10px}.close{right:7px;top:12px}dialog p{font-size:14px}.choo
 .guide p{margin:0 0 18px}
 .replay{display:block;color:#2d507e;font-size:14px;font-weight:600;padding:6px 0}
 .replay:hover{text-decoration:underline}
+.archive-link:hover,.results:hover,.week-title a:hover{text-decoration:underline}
+.archive-head{padding:42px 0 34px}
+.archive-head h1{font-size:clamp(46px,7vw,84px)}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px;margin:32px auto 60px;align-items:start}
+.week,.empty{padding:clamp(15px,3vw,28px)}
+.week-title,.replays{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.week p{margin:8px 0 20px;color:var(--muted)}
+.week p strong{color:var(--ink)}
+.replays{padding:6px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap;gap:10px}
+.replays .replay:first-of-type{margin-left:auto}
+.results{display:inline-block;margin-top:18px;font-size:15px;font-weight:700}
+@media(max-width:480px){.brand{font-size:18px}.archive-link,#lang{font-size:12px;padding:5px}.replays,.replays .replay{font-size:12px}.replays{gap:7px}.brand img{width:26px;height:26px}}
+@media(max-width:365px){.brand{font-size:16px;gap:4px}.yt{padding:4px}.brand img{width:22px;height:22px}}
 :root{color-scheme:light dark}
 @media(prefers-color-scheme:dark){
  :root{--ink:#f2f6ff;--paper:#071325;--line:#253951;--muted:#aec1da;--surface:#102139}

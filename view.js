@@ -1,4 +1,28 @@
 // Shared by the static GitHub Pages export and the interactive browser view.
+export const cupPath=(number,de)=>'cup-'+String(number).padStart(3,'0')+(de?'-de':'')+'.html';
+
+function replays(d,de,withWinner=false){
+  return `<div class="replays"><b>${de?'Tag':'Day'} ${d.day}</b>
+    ${withWinner?`<span>${d.rows[0].name}</span>`:''}
+    <a class="replay" href="https://www.youtube.com/watch?v=${d.video}" target="_blank" rel="noopener">▶ YouTube</a>
+    ${(d.shorts||[]).map((id,i)=>`<a class="replay" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener">Short${i?i+1:''} ↗</a>`).join('')}</div>`;
+}
+
+export function archiveView(data,de){
+  const t=(en,ger)=>de?ger:en;
+  return `<section class="hero"><div class="wrap archive-head"><div class="series"><span class="checkered"></span>Duwag Weekly Cup</div>
+    <h1>${t('Cup <em>Archive</em>','Cup-<em>Archiv</em>')}</h1></div></section>
+    <section class="wrap weeks">${data.cups.map(c=>{
+      const leader=c.standings[0], done=c.days.length===7;
+      return `<article class="panel week"><div class="week-title"><h2><a href="${cupPath(c.number,de)}">Cup #${String(c.number).padStart(3,'0')}</a></h2>
+        <span class="count">${c.days.length} / 7 ${t('race days','Renntage')}</span></div>
+        <p>${done?'Champion':t('Leader','In Führung')} · <strong>${leader.name}</strong> · ${leader.pts} ${t('pts','Punkte')}</p>
+        ${c.days.map(d=>replays(d,de,true)).join('')}
+        <a class="results" href="${cupPath(c.number,de)}">${t('Standings & race results','Tabelle und Rennergebnisse')} →</a></article>`;
+    }).join('') || `<div class="panel empty"><h2>${t('The first Cup starts soon','Der erste Cup startet bald')}</h2>
+      <a class="results" href="${de?'de.html':'./'}">${t('Meet the racers','Zum Starterfeld')} →</a></div>`}</section>`;
+}
+
 export function cupView(data, selected, de) {
   const t = (en, german) => de ? german : en;
   const num = n => String(n).padStart(3, '0');
@@ -37,7 +61,7 @@ export function cupView(data, selected, de) {
     <p class="fine">${t('Twelve jelly marbles race through ten factory obstacle courses per day. Soft body physics lets them bounce, stretch and squeeze through narrow gaps. The daily standings decide how many Cup points each marble earns. The highest total after seven days wins.',
     'Zwölf Murmeln treten an jedem Renntag auf zehn Hindernisbahnen an. Die Physiksimulation lässt sie abprallen, sich verformen und durch enge Lücken quetschen. Die Tageswertung bestimmt die Cup-Punkte. Nach sieben Tagen gewinnt die Murmel mit den meisten Punkten.')}</p>
     ${cup.days.length?`<h3>${t('Tournament replays','Turniere auf YouTube')}</h3>
-    ${cup.days.map(d=>`<a class="replay" href="https://www.youtube.com/watch?v=${d.video}">${dayText(d.day)} · ${t('Marble race tournament','Murmelrennen')} #${num(cup.number)} ↗</a>`).join('')}`:''}</div>`;
+    ${cup.days.map(d=>replays(d,de)).join('')}`:''}</div>`;
   }
   const cup = data.cups.find(c=>c.number===selected) || data.cups[0] || {number:1,days:[],standings:[]};
     const leader = cup.standings[0];

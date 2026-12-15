@@ -1,13 +1,16 @@
-import { cupView } from './view.js';
+import { cupView,archiveView,cupPath } from './view.js';
 const $ = s => document.querySelector(s);
 const app = $('#app'), dialog = $('#detail');
 const de = document.documentElement.lang === 'de';
-let data, selected, cup, snapshot, activeDay, race, t, icon, watch, time, num, dayText;
+const page=document.body.dataset.page;
+let data, selected=Number(page)||undefined, cup, snapshot, activeDay, race, t, icon, watch, time, num, dayText;
 function render(){
+  if(page==='archive'){app.innerHTML=archiveView(data,de);return}
+  if(selected && !data.cups.some(c=>c.number===selected)){location.replace(de?'archiv.html':'archive.html');return}
   const view = cupView(data,selected,de);
   ({cup,t,icon,watch,time,num,dayText}=view);
   app.innerHTML=view.markup;
-  $('#cup')?.addEventListener('change',e=>{selected=Number(e.target.value);render()});
+  $('#cup')?.addEventListener('change',e=>{location.href=cupPath(Number(e.target.value),de)});
 }
 function modal(html){
   $('#body').innerHTML=html;
