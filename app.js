@@ -58,5 +58,5 @@ async function load(){
   }
 }
 load();
-setInterval(()=>{if(!document.hidden)load()}, 120000);
+setInterval(()=>{if(!document.hidden)load()}, 30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});

@@ -33,7 +33,6 @@ export function cupView(data, selected, de) {
       return d ? `<button class="fixture ready" data-day="${n}"><span class="play" aria-hidden="true">≡</span><b>${label}</b><span class="winner">${icon(d.rows[0].name)}${d.rows[0].name}</span><span class="arrow">›</span></button>` :
         `<div class="fixture"><span class="pending"></span><b>${label}</b><span>${t('Upcoming','Ausstehend')}</span></div>`;
     }).join('')}</div>
-    <p class="fine">${t('Only public tournament videos count. Open a race day for results and replays.','Nur öffentliche Turniervideos zählen. Öffne einen Renntag für Ergebnisse und Wiederholungen.')}</p>
     <div class="guide"><h3>${t('How the marble race works','So läuft das Murmelrennen')}</h3>
     <p class="fine">${t('Twelve jelly marbles race through ten factory obstacle courses per day. Soft body physics lets them bounce, stretch and squeeze through narrow gaps. The daily standings decide how many Cup points each marble earns. The highest total after seven days wins.',
     'Zwölf Murmeln treten an jedem Renntag auf zehn Hindernisbahnen an. Die Physiksimulation lässt sie abprallen, sich verformen und durch enge Lücken quetschen. Die Tageswertung bestimmt die Cup-Punkte. Nach sieben Tagen gewinnt die Murmel mit den meisten Punkten.')}</p>

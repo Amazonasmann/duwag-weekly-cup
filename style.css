@@ -123,3 +123,21 @@ dialog{padding:18px 10px}.close{right:7px;top:12px}dialog p{font-size:14px}.choo
 .guide p{margin:0 0 18px}
 .replay{display:block;color:#2d507e;font-size:14px;font-weight:600;padding:6px 0}
 .replay:hover{text-decoration:underline}
+:root{color-scheme:light dark}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#f2f6ff;--paper:#071325;--line:#253951;--muted:#aec1da;--surface:#102139}
+ header{background:#0d1d33}
+ .panel,dialog,.chooser select,.strip option{background:var(--surface)}
+ .yt,.strip,tr+tr,tbody{border-color:var(--line)}
+ .yt:hover,#lang:hover,.rules:hover{background:#1b324f}
+ .progress i{background:#263b57}
+ .progress i.done{background:var(--gold)}
+ .rules,.replay{color:#92cbff}
+ thead th{background:#142943}
+ .pending{border-color:#49617d}
+ .pos1{background:#342e20}
+ .pos1 .pts{color:var(--gold)}
+ .ready:hover{background:#1a3352}
+ .play,.watch{background:var(--gold);color:#091934}
+ dialog::backdrop{background:#010916cc}
+}
