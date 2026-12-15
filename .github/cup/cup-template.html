@@ -34,5 +34,18 @@
 </div></header>
 <main id="app">{{content}}</main>
 <dialog id="detail" aria-labelledby="modalName"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="body"></div></dialog>
-<footer class="wrap"><b>Duwag Simulations</b><a href="https://www.youtube.com/@DuwagSimulations">YouTube ↗</a></footer>
+<footer class="wrap" style="flex-wrap:wrap;gap:12px"><b>Duwag Simulations</b><a href="https://librecounter.org/amazonasmann.github.io/show" rel="noreferrer">{{stats}} · LibreCounter ↗</a><a href="https://www.youtube.com/@DuwagSimulations">YouTube ↗</a></footer>
+<script id="cup-views">
+// Only report the canonical page or a validated YouTube day label. Never forward a raw URL.
+if (location.origin === 'https://amazonasmann.github.io' && location.pathname.startsWith('/duwag-weekly-cup/')
+    && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+  const source = new URLSearchParams(location.search).get('yt');
+  const page = /^\d{3,5}-[1-7]$/.test(source) && document.body.dataset.page === 'home'
+    ? '{{site}}youtube-' + source
+    : '{{url}}';
+  fetch('https://librecounter.org/count?url=' + encodeURIComponent(page), {
+    mode:'no-cors', cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true
+  }).catch(() => {});
+}
+</script>
 </body></html>

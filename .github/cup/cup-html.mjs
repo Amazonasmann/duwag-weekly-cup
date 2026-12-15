@@ -30,7 +30,7 @@ export function renderPage(data, de = false, page='home') {
   const markup = archive ? archiveView(data,de) : cupView(data,single?page:undefined,de).markup;
   const home=de?'./de.html':'./';
   const fields = {
-    lang, url, title, description, site, content: markup,
+    lang, url, title, description, site, content: markup, stats:de?'Aufrufe':'Page views',
     home,page,enUrl:site+route(false),deUrl:site+route(true),
     navUrl:archive?home:(de?'archiv.html':'archive.html'),
     navLabel:archive?(de?'Aktuell':'Latest'):(de?'Archiv':'Archive'),
