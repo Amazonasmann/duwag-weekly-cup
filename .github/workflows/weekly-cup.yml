@@ -1,0 +1,55 @@
+name: Weekly Cup results
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    # Berlin noon is 10:00 or 11:00 UTC. Start early and retry after the hour.
+    - cron: '54 9,10 * * *'
+    - cron: '4,9,14,24,44 10,11 * * *'
+    - cron: '21 0,4,8,12,16,20 * * *'
+permissions: {}
+concurrency:
+  group: cup-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.generate.outputs.publish }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+      - id: generate
+        env:
+          QUEUE: ${{ secrets.DUWAG_PENDING }}
+        run: node .github/cup/pages-runner.mjs
+      - if: steps.generate.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- standings.json sitemap.xml ./*.html
+          git commit -m 'Update standings from the public YouTube channel'
+          git push origin HEAD:main
+      - if: steps.generate.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: _site
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
