@@ -32,6 +32,7 @@
 <nav><a class="archive-link" href="archiv.html">Archiv</a><a id="lang" href="./" hreflang="en" aria-label="Switch to English">EN</a>
 <a class="yt" href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="5" fill="#ef2028"/><path d="M9 4.5v7L15 8Z" fill="white"/></svg>YouTube</a></nav>
 </div></header>
+<aside class="wrap" id="views-notice" role="status" hidden style="padding:12px 0;text-align:center;border-bottom:1px solid var(--line)"></aside>
 <main id="app"><section class="hero"><div class="wrap stage">
     <div class="scene" aria-hidden="true"><i aria-hidden="true" class="ball pink" style="background-position:66.66666666666667% 0%"></i><i aria-hidden="true" class="ball yellow" style="background-position:0% 0%"></i><i aria-hidden="true" class="ball blue" style="background-position:66.66666666666667% 50%"></i></div>
     <div class="headline"><div class="series"><span class="checkered"></span> Duwag Races</div>
@@ -67,7 +68,66 @@
     <div class="replays"><b>Tag 1</b>
     
     <a class="replay" href="https://www.youtube.com/watch?v=oWvBClJpDwQ" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/NE_qDlBgOXc" target="_blank" rel="noopener">Short ↗</a></div></div></aside></div></div></main>
+    <a class="replay" href="https://www.youtube.com/shorts/Ffj2zAmZd94" target="_blank" rel="noopener">Short ↗</a><a class="replay" href="https://www.youtube.com/shorts/NE_qDlBgOXc" target="_blank" rel="noopener">Short2 ↗</a></div></div></aside></div></div></main>
 <dialog id="detail" aria-labelledby="modalName"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="body"></div></dialog>
-<footer class="wrap"><b>Duwag Simulations</b><a href="https://www.youtube.com/@DuwagSimulations">YouTube ↗</a></footer>
+<footer class="wrap" style="flex-wrap:wrap;gap:12px"><b>Duwag Simulations</b><a href="https://librecounter.org/amazonasmann.github.io/show" rel="noreferrer">Aufrufe · LibreCounter ↗</a><a href="https://www.youtube.com/@DuwagSimulations">YouTube ↗</a></footer>
+<div class="wrap" id="views-setting" hidden style="padding-bottom:24px;color:var(--muted);font-size:14px">
+  <button type="button" style="text-decoration:underline;text-underline-offset:3px"></button>
+</div>
+<script id="cup-views">
+(()=>{
+  if (location.origin !== 'https://amazonasmann.github.io' || !location.pathname.startsWith('/duwag-weekly-cup/')) return;
+  const key='duwag-weekly-cup.excludeViews';
+  const params=new URLSearchParams(location.search);
+  const disable=params.get('stats')==='off';
+  const de=document.documentElement.lang==='de';
+  const notice=(en,german)=>{
+    const el=document.getElementById('views-notice');
+    el.textContent=de?german:en;
+    el.hidden=false;
+  };
+  let excluded;
+  try {
+    if (disable) localStorage.setItem(key,'1');
+    excluded=localStorage.getItem(key)==='1';
+  } catch {
+    if (disable) notice('This view was skipped. Your browser blocked saving the setting.',
+      'Dieser Aufruf wurde nicht gezählt. Dein Browser hat das Speichern der Einstellung blockiert.');
+    return;
+  }
+  if (disable) {
+    if (!excluded) {
+      notice('This view was skipped. The setting could not be saved.',
+        'Dieser Aufruf wurde nicht gezählt. Die Einstellung konnte nicht gespeichert werden.');
+      return;
+    }
+    notice('Visits from this browser are now excluded from Weekly Cup statistics.',
+      'Deine Besuche in diesem Browser zählen ab jetzt nicht mehr zur Weekly-Cup-Statistik.');
+    params.delete('stats');
+    history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+  }
+  if (excluded) {
+    const setting=document.getElementById('views-setting');
+    const button=setting.querySelector('button');
+    button.textContent=de?'Meine Aufrufe in diesem Browser wieder mitzählen':'Count my visits in this browser again';
+    button.addEventListener('click',()=>{
+      try { localStorage.removeItem(key); }
+      catch { return; }
+      setting.textContent=de?'Ausnahme für diesen Browser aufgehoben.':'Browser exclusion removed.';
+      document.getElementById('views-notice').hidden=true;
+    });
+    setting.hidden=false;
+    return;
+  }
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+// Only report the canonical page or a validated YouTube day label. Never forward a raw URL.
+  const source = params.get('yt');
+  const page = /^\d{3,5}-[1-7]$/.test(source) && document.body.dataset.page === 'home'
+    ? 'https://amazonasmann.github.io/duwag-weekly-cup/youtube-' + source
+    : 'https://amazonasmann.github.io/duwag-weekly-cup/de.html';
+  fetch('https://librecounter.org/count?url=' + encodeURIComponent(page), {
+    mode:'no-cors', cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true
+  }).catch(() => {});
+})();
+</script>
 </body></html>
