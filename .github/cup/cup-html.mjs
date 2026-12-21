@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { site } from './cup-metadata.mjs';
-import { cupView,archiveView,cupPath } from '../../view.js';
+import { cupView,archiveView,cupPath,revision,weekDates } from '../../view.js';
 
 export function renderPages(data) {
   const pages = { 'standings.json': JSON.stringify(data)+'\n', 'index.html': renderPage(data), 'de.html': renderPage(data,true) };
@@ -24,16 +24,19 @@ export function renderPage(data, de = false, page='home') {
   const title = archive ? (de?'Cup-Archiv und Videos | Duwag Weekly Cup':'Cup Archive & Replays | Duwag Weekly Cup') :
     (de ? 'Murmelrennen – Tabelle und Ergebnisse | Duwag Weekly Cup'
     : 'Marble Race Standings & Results | Duwag Weekly Cup')+(single?' #'+String(page).padStart(3,'0'):'');
-  const description = archive ? (de?'Alle Wochen im Überblick mit Ergebnissen, Tagessiegen und Videos des Duwag Weekly Cup.':'Browse Duwag Weekly Cup standings, daily winners, race videos and Shorts by week.') : de
+  const dates=single?weekDates(data.cups.find(c=>c.number===page)??{},de):'';
+  const description = (dates?dates+'. ':'')+(archive ? (de?'Alle Wochen im Überblick mit Ergebnissen, Tagessiegen und Videos des Duwag Weekly Cup.':'Browse Duwag Weekly Cup standings, daily winners and race videos by week.') : de
     ? 'Verfolge die Murmelrennen des Duwag Weekly Cup mit zwölf Murmeln, sieben Renntagen, Gesamtwertung, Einzelzeiten und Wiederholungen auf YouTube.'
-    : 'Follow 12 jelly marbles through seven days of racing in the Duwag Weekly Cup. Check Cup standings, daily results, finish times and race replays.';
+    : 'Follow 12 jelly marbles through seven days of racing in the Duwag Weekly Cup. Check Cup standings, daily results, finish times and race replays.');
   const markup = archive ? archiveView(data,de) : cupView(data,single?page:undefined,de).markup;
   const home=de?'./de.html':'./';
   const fields = {
     lang, url, title, description, site, content: markup, stats:de?'Aufrufe':'Page views',
-    home,page,enUrl:site+route(false),deUrl:site+route(true),
+    home,page,rev:revision(data),enUrl:site+route(false),deUrl:site+route(true),
     navUrl:archive?home:(de?'archiv.html':'archive.html'),
-    navLabel:archive?(de?'Aktuell':'Latest'):(de?'Archiv':'Archive'),
+    navLabel:archive?(de?'Aktuelle Woche':'Latest week'):(de?'Alle Wochen':'All weeks'),
+    archiveUrl:de?'archiv.html':'archive.html', archiveLabel:de?'Alle Rennwochen':'All race weeks',
+    seasonLabel:de?'Winterlook mit Schnee':'Winter look with snow',
     alternate: './'+route(!de), other: de ? 'en':'de', label: de?'EN':'DE',
     switch: de ? 'Switch to English' : 'Auf Deutsch wechseln',
     structured: JSON.stringify({

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cup Archive & Replays | Duwag Weekly Cup</title>
-<meta name="description" content="Browse Duwag Weekly Cup standings, daily winners, race videos and Shorts by week.">
+<meta name="description" content="Browse Duwag Weekly Cup standings, daily winners and race videos by week.">
 <link rel="canonical" href="https://amazonasmann.github.io/duwag-weekly-cup/archive.html">
 <link rel="alternate" hreflang="en" href="https://amazonasmann.github.io/duwag-weekly-cup/archive.html">
 <link rel="alternate" hreflang="de" href="https://amazonasmann.github.io/duwag-weekly-cup/archiv.html">
@@ -12,60 +12,56 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Duwag Simulations">
 <meta property="og:title" content="Cup Archive & Replays | Duwag Weekly Cup">
-<meta property="og:description" content="Browse Duwag Weekly Cup standings, daily winners, race videos and Shorts by week.">
+<meta property="og:description" content="Browse Duwag Weekly Cup standings, daily winners and race videos by week.">
 <meta property="og:url" content="https://amazonasmann.github.io/duwag-weekly-cup/archive.html">
 <meta property="og:image" content="https://amazonasmann.github.io/duwag-weekly-cup/trophy.webp">
 <meta property="og:image:alt" content="Duwag Weekly Cup">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cup Archive & Replays | Duwag Weekly Cup","description":"Browse Duwag Weekly Cup standings, daily winners, race videos and Shorts by week.","url":"https://amazonasmann.github.io/duwag-weekly-cup/archive.html","inLanguage":"en","image":"https://amazonasmann.github.io/duwag-weekly-cup/trophy.webp","publisher":{"@type":"Organization","name":"Duwag Simulations","url":"https://www.youtube.com/@DuwagSimulations","logo":"https://amazonasmann.github.io/duwag-weekly-cup/logo.webp"}}</script>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1d33" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cup Archive & Replays | Duwag Weekly Cup","description":"Browse Duwag Weekly Cup standings, daily winners and race videos by week.","url":"https://amazonasmann.github.io/duwag-weekly-cup/archive.html","inLanguage":"en","image":"https://amazonasmann.github.io/duwag-weekly-cup/trophy.webp","publisher":{"@type":"Organization","name":"Duwag Simulations","url":"https://www.youtube.com/@DuwagSimulations","logo":"https://amazonasmann.github.io/duwag-weekly-cup/logo.webp"}}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c1415">
+<script id="cup-season">
+// Winter is the default look until New Year's Day 2027 in Berlin. Afterwards it stays available via the snowflake button.
+window.defaultSeason=()=>Date.now()<Date.UTC(2026,11,31,23)?'winter':'factory';
+{
+  let saved;
+  try { saved=localStorage.getItem('duwag-weekly-cup.season'); } catch {}
+  document.documentElement.dataset.season=['winter','factory'].includes(saved)?saved:defaultSeason();
+}
+</script>
 <link rel="icon" href="logo.webp">
 <link rel="preload" href="BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body data-page="archive">
-<header><div class="wrap bar">
-<a class="brand" href="./"><img src="logo.webp" width="38" height="38" alt="">Duwag Simulations</a>
-<nav><a class="archive-link" href="./">Latest</a><a id="lang" href="./archiv.html" hreflang="de" aria-label="Auf Deutsch wechseln">DE</a>
-<a class="yt" href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="5" fill="#ef2028"/><path d="M9 4.5v7L15 8Z" fill="white"/></svg>YouTube</a></nav>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="logo.webp" width="40" height="40" alt=""><span>Duwag Simulations</span></a>
+<nav><a href="./">Latest week</a>
+<button type="button" id="season" aria-pressed="false" aria-label="Winter look with snow" title="Winter look with snow"><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 1V23M9 3L12 6 15 3M9 21L12 18 15 21M2.5 6.5L21.5 17.5M2.7 10L6.8 9 5.7 4.9M18.3 19.1L17.2 15 21.3 14M2.5 17.5L21.5 6.5M2.7 14L6.8 15 5.7 19.1M18.3 4.9L17.2 9 21.3 10"/></svg></button>
+<a id="lang" href="./archiv.html" hreflang="de" aria-label="Auf Deutsch wechseln">DE</a>
+<a class="yt" href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener" aria-label="YouTube"><svg width="24" height="17" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg><span>YouTube</span></a></nav>
 </div></header>
-<aside class="wrap" id="views-notice" role="status" hidden style="padding:12px 0;text-align:center;border-bottom:1px solid var(--line)"></aside>
-<main id="app"><section class="hero"><div class="wrap archive-head"><div class="series"><span class="checkered"></span>Duwag Weekly Cup</div>
-    <h1>Cup <em>Archive</em></h1></div></section>
-    <section class="wrap weeks"><article class="panel week"><div class="week-title"><h2><a href="cup-001.html">Cup #001</a></h2>
-        <span class="count">7 / 7 race days</span></div>
-        <p>Champion · <strong>Bernard</strong> · 87 pts</p>
-        <div class="replays"><b>Day 1</b>
-    <span>Bubbles</span>
-    <a class="replay" href="https://www.youtube.com/watch?v=oWvBClJpDwQ" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/Ffj2zAmZd94" target="_blank" rel="noopener">Short ↗</a><a class="replay" href="https://www.youtube.com/shorts/NE_qDlBgOXc" target="_blank" rel="noopener">Short2 ↗</a></div><div class="replays"><b>Day 2</b>
-    <span>Mochi</span>
-    <a class="replay" href="https://www.youtube.com/watch?v=wVwdSEH90MY" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/g9LEqVmIb1o" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 3</b>
-    <span>Mochi</span>
-    <a class="replay" href="https://www.youtube.com/watch?v=DL4GV63tmQk" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/VtC8y5WFv40" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 4</b>
-    <span>Pudding</span>
-    <a class="replay" href="https://www.youtube.com/watch?v=zcSAciY-WnY" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/Dn4vRdmN4AA" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 5</b>
-    <span>Gummy</span>
-    <a class="replay" href="https://www.youtube.com/watch?v=OAZ2b6PeJu0" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/RycLDSjaaGY" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 6</b>
-    <span>Bernard</span>
-    <a class="replay" href="https://www.youtube.com/watch?v=02QKDKthBPQ" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/i4tHnApvsA4" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 7</b>
-    <span>Bolt</span>
-    <a class="replay" href="https://www.youtube.com/watch?v=veZ7RYfEj60" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/soECcLYzrOM" target="_blank" rel="noopener">Short ↗</a></div>
-        <a class="results" href="cup-001.html">Standings & race results →</a></article></section></main>
+<aside class="wrap" id="views-notice" role="status" hidden></aside>
+<main id="app" data-rev="1sram94"><div class="art" aria-hidden="true"></div>
+    <section class="wrap hero small"><h1>All race weeks</h1>
+    <p>Every Weekly Cup with its seven race videos, daily winners and the final table.</p></section>
+    <section class="wrap weeks"><article class="week"><header><div><h2><a href="cup-001.html">Cup #001</a></h2>
+    <p>15–21 December 2026</p></div>
+    <div class="lead"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 100%"></i><span>Champion<b>Bernard</b></span><span>Points<b>87</b></span></div>
+    <a class="button" href="cup-001.html">Open week</a></header>
+    <ol class="reel"><li><a class="thumb" href="https://www.youtube.com/watch?v=oWvBClJpDwQ" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">1</span><img src="thumbs/oWvBClJpDwQ.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><b><a href="https://www.youtube.com/watch?v=oWvBClJpDwQ" target="_blank" rel="noopener" aria-label="Day 1 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 1</a></b><span>Bubbles</span></li><li><a class="thumb" href="https://www.youtube.com/watch?v=wVwdSEH90MY" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">2</span><img src="thumbs/wVwdSEH90MY.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><b><a href="https://www.youtube.com/watch?v=wVwdSEH90MY" target="_blank" rel="noopener" aria-label="Day 2 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 2</a></b><span>Mochi</span></li><li><a class="thumb" href="https://www.youtube.com/watch?v=DL4GV63tmQk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">3</span><img src="thumbs/DL4GV63tmQk.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><b><a href="https://www.youtube.com/watch?v=DL4GV63tmQk" target="_blank" rel="noopener" aria-label="Day 3 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 3</a></b><span>Mochi</span></li><li><a class="thumb" href="https://www.youtube.com/watch?v=zcSAciY-WnY" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">4</span><img src="thumbs/zcSAciY-WnY.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><b><a href="https://www.youtube.com/watch?v=zcSAciY-WnY" target="_blank" rel="noopener" aria-label="Day 4 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 4</a></b><span>Pudding</span></li><li><a class="thumb" href="https://www.youtube.com/watch?v=OAZ2b6PeJu0" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">5</span><img src="thumbs/OAZ2b6PeJu0.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><b><a href="https://www.youtube.com/watch?v=OAZ2b6PeJu0" target="_blank" rel="noopener" aria-label="Day 5 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 5</a></b><span>Gummy</span></li><li><a class="thumb" href="https://www.youtube.com/watch?v=02QKDKthBPQ" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">6</span><img src="thumbs/02QKDKthBPQ.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><b><a href="https://www.youtube.com/watch?v=02QKDKthBPQ" target="_blank" rel="noopener" aria-label="Day 6 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 6</a></b><span>Bernard</span></li><li><a class="thumb" href="https://www.youtube.com/watch?v=veZ7RYfEj60" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">7</span><img src="thumbs/veZ7RYfEj60.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><b><a href="https://www.youtube.com/watch?v=veZ7RYfEj60" target="_blank" rel="noopener" aria-label="Day 7 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 7</a></b><span>Bolt</span></li></ol></article></section></main>
 <dialog id="detail" aria-labelledby="modalName"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="body"></div></dialog>
-<footer class="wrap" style="flex-wrap:wrap;gap:12px"><b>Duwag Simulations</b><a href="https://librecounter.org/amazonasmann.github.io/show" rel="noreferrer">Page views · LibreCounter ↗</a><a href="https://www.youtube.com/@DuwagSimulations">YouTube ↗</a></footer>
-<div class="wrap" id="views-setting" hidden style="padding-bottom:24px;color:var(--muted);font-size:14px">
-  <button type="button" style="text-decoration:underline;text-underline-offset:3px"></button>
-</div>
+<footer><div class="wrap"><b>Duwag Simulations</b><nav><a href="archive.html">All race weeks</a><a href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener">YouTube</a><a href="https://librecounter.org/amazonasmann.github.io/show" rel="noreferrer">Page views · LibreCounter</a></nav>
+<div id="views-setting" hidden><button type="button"></button></div></div></footer>
 <script id="cup-views">
 (()=>{
   if (location.origin !== 'https://amazonasmann.github.io' || !location.pathname.startsWith('/duwag-weekly-cup/')) return;

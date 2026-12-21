@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marble Race Standings & Results | Duwag Weekly Cup #001</title>
-<meta name="description" content="Follow 12 jelly marbles through seven days of racing in the Duwag Weekly Cup. Check Cup standings, daily results, finish times and race replays.">
+<meta name="description" content="15–21 December 2026. Follow 12 jelly marbles through seven days of racing in the Duwag Weekly Cup. Check Cup standings, daily results, finish times and race replays.">
 <link rel="canonical" href="https://amazonasmann.github.io/duwag-weekly-cup/cup-001.html">
 <link rel="alternate" hreflang="en" href="https://amazonasmann.github.io/duwag-weekly-cup/cup-001.html">
 <link rel="alternate" hreflang="de" href="https://amazonasmann.github.io/duwag-weekly-cup/cup-001-de.html">
@@ -12,91 +12,97 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Duwag Simulations">
 <meta property="og:title" content="Marble Race Standings & Results | Duwag Weekly Cup #001">
-<meta property="og:description" content="Follow 12 jelly marbles through seven days of racing in the Duwag Weekly Cup. Check Cup standings, daily results, finish times and race replays.">
+<meta property="og:description" content="15–21 December 2026. Follow 12 jelly marbles through seven days of racing in the Duwag Weekly Cup. Check Cup standings, daily results, finish times and race replays.">
 <meta property="og:url" content="https://amazonasmann.github.io/duwag-weekly-cup/cup-001.html">
 <meta property="og:image" content="https://amazonasmann.github.io/duwag-weekly-cup/trophy.webp">
 <meta property="og:image:alt" content="Duwag Weekly Cup">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Marble Race Standings & Results | Duwag Weekly Cup #001","description":"Follow 12 jelly marbles through seven days of racing in the Duwag Weekly Cup. Check Cup standings, daily results, finish times and race replays.","url":"https://amazonasmann.github.io/duwag-weekly-cup/cup-001.html","inLanguage":"en","image":"https://amazonasmann.github.io/duwag-weekly-cup/trophy.webp","publisher":{"@type":"Organization","name":"Duwag Simulations","url":"https://www.youtube.com/@DuwagSimulations","logo":"https://amazonasmann.github.io/duwag-weekly-cup/logo.webp"}}</script>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1d33" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Marble Race Standings & Results | Duwag Weekly Cup #001","description":"15–21 December 2026. Follow 12 jelly marbles through seven days of racing in the Duwag Weekly Cup. Check Cup standings, daily results, finish times and race replays.","url":"https://amazonasmann.github.io/duwag-weekly-cup/cup-001.html","inLanguage":"en","image":"https://amazonasmann.github.io/duwag-weekly-cup/trophy.webp","publisher":{"@type":"Organization","name":"Duwag Simulations","url":"https://www.youtube.com/@DuwagSimulations","logo":"https://amazonasmann.github.io/duwag-weekly-cup/logo.webp"}}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c1415">
+<script id="cup-season">
+// Winter is the default look until New Year's Day 2027 in Berlin. Afterwards it stays available via the snowflake button.
+window.defaultSeason=()=>Date.now()<Date.UTC(2026,11,31,23)?'winter':'factory';
+{
+  let saved;
+  try { saved=localStorage.getItem('duwag-weekly-cup.season'); } catch {}
+  document.documentElement.dataset.season=['winter','factory'].includes(saved)?saved:defaultSeason();
+}
+</script>
 <link rel="icon" href="logo.webp">
 <link rel="preload" href="BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body data-page="1">
-<header><div class="wrap bar">
-<a class="brand" href="./"><img src="logo.webp" width="38" height="38" alt="">Duwag Simulations</a>
-<nav><a class="archive-link" href="archive.html">Archive</a><a id="lang" href="./cup-001-de.html" hreflang="de" aria-label="Auf Deutsch wechseln">DE</a>
-<a class="yt" href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="5" fill="#ef2028"/><path d="M9 4.5v7L15 8Z" fill="white"/></svg>YouTube</a></nav>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="logo.webp" width="40" height="40" alt=""><span>Duwag Simulations</span></a>
+<nav><a href="archive.html">All weeks</a>
+<button type="button" id="season" aria-pressed="false" aria-label="Winter look with snow" title="Winter look with snow"><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 1V23M9 3L12 6 15 3M9 21L12 18 15 21M2.5 6.5L21.5 17.5M2.7 10L6.8 9 5.7 4.9M18.3 19.1L17.2 15 21.3 14M2.5 17.5L21.5 6.5M2.7 14L6.8 15 5.7 19.1M18.3 4.9L17.2 9 21.3 10"/></svg></button>
+<a id="lang" href="./cup-001-de.html" hreflang="de" aria-label="Auf Deutsch wechseln">DE</a>
+<a class="yt" href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener" aria-label="YouTube"><svg width="24" height="17" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg><span>YouTube</span></a></nav>
 </div></header>
-<aside class="wrap" id="views-notice" role="status" hidden style="padding:12px 0;text-align:center;border-bottom:1px solid var(--line)"></aside>
-<main id="app"><section class="hero"><div class="wrap stage">
-    <div class="scene" aria-hidden="true"><i aria-hidden="true" class="ball pink" style="background-position:66.66666666666667% 0%"></i><i aria-hidden="true" class="ball yellow" style="background-position:0% 0%"></i><i aria-hidden="true" class="ball blue" style="background-position:66.66666666666667% 50%"></i></div>
-    <div class="headline"><div class="series"><span class="checkered"></span> Duwag Races</div>
-    <h1><span class="sr">Duwag </span>Weekly <em>Cup</em></h1>
-    <div class="facts">12 marbles <i></i> 7 race days <i></i> 1 champion</div>
-    <div class="featured">
-      <a href="https://www.youtube.com/watch?v=veZ7RYfEj60" target="_blank" rel="noopener" aria-label="Watch Day 7 · Watch on YouTube">
-        <svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M1 1L14 8 1 15Z"/></svg>Watch Day 7</a>
-      <a href="https://www.youtube.com/shorts/soECcLYzrOM" target="_blank" rel="noopener">Short ↗</a>
-    </div>
-    </div></div></section>
-    <div class="wrap"><div class="strip"><strong>Cup #001</strong>
-    <div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
-    <a class="status" href="#days">Champion &nbsp;<i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 100%"></i><b>Bernard</b><span aria-hidden="true">↓</span></a></div>
-    <div class="layout"><section><div class="section-title"><h2>Standings</h2>
-    <button class="rules" data-rules>ⓘ &nbsp;Scoring</button></div>
+<aside class="wrap" id="views-notice" role="status" hidden></aside>
+<main id="app" data-rev="1sram94"><div class="art" aria-hidden="true"></div>
+  <section class="wrap hero"><p class="series">Duwag Races</p>
+    <h1><span class="sr">Duwag </span>Weekly Cup <span class="no">#001</span></h1>
+    <p>15–21 December 2026</p>
+    <p class="lead"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 100%"></i><span>Champion<b>Bernard</b></span><span>Points<b>87</b></span></p>
+    <div class="featured"><a class="button gold" href="https://www.youtube.com/watch?v=veZ7RYfEj60" target="_blank" rel="noopener">
+      Watch the final</a>
+      <a class="button" href="#standings">Standings</a></div>
+  </section><nav class="wrap rail" aria-label="Race weeks">
+    <div class="bar"><h2>Race weeks</h2><div><a class="button" href="archive.html">All weeks</a></div></div>
+    <ul><li><a href="cup-001.html" aria-current="true"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 100%"></i>
+      <span><b>Cup #001</b><small>15–21 December 2026</small><small>Champion Bernard</small></span></a></li>
+      <li class="next"><span>The next Cup will appear here. This week stays available.</span></li></ul></nav><section class="wrap" id="days"><div class="bar"><h2>Watch the races</h2><span>7 of 7 race days</span></div>
+    <ol class="races"><li class="race big"><a class="thumb" href="https://www.youtube.com/watch?v=veZ7RYfEj60" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">7</span><img src="thumbs/veZ7RYfEj60-l.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><div><b><a href="https://www.youtube.com/watch?v=veZ7RYfEj60" target="_blank" rel="noopener" aria-label="Day 7 · Final · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 7 · Final</a></b><small>Mon, 21 Dec</small>
+      <span class="winner"><i aria-hidden="true" class="ball " style="background-position:0% 0%"></i>Bolt</span>
+      <button type="button" data-day="7" aria-label="Results Day 7">Results</button></div></li><li class="race"><a class="thumb" href="https://www.youtube.com/watch?v=oWvBClJpDwQ" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">1</span><img src="thumbs/oWvBClJpDwQ.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><div><b><a href="https://www.youtube.com/watch?v=oWvBClJpDwQ" target="_blank" rel="noopener" aria-label="Day 1 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 1</a></b><small>Tue, 15 Dec</small>
+      <span class="winner"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 50%"></i>Bubbles</span>
+      <button type="button" data-day="1" aria-label="Results Day 1">Results</button></div></li><li class="race"><a class="thumb" href="https://www.youtube.com/watch?v=wVwdSEH90MY" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">2</span><img src="thumbs/wVwdSEH90MY.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><div><b><a href="https://www.youtube.com/watch?v=wVwdSEH90MY" target="_blank" rel="noopener" aria-label="Day 2 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 2</a></b><small>Wed, 16 Dec</small>
+      <span class="winner"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 0%"></i>Mochi</span>
+      <button type="button" data-day="2" aria-label="Results Day 2">Results</button></div></li><li class="race"><a class="thumb" href="https://www.youtube.com/watch?v=DL4GV63tmQk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">3</span><img src="thumbs/DL4GV63tmQk.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><div><b><a href="https://www.youtube.com/watch?v=DL4GV63tmQk" target="_blank" rel="noopener" aria-label="Day 3 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 3</a></b><small>Thu, 17 Dec</small>
+      <span class="winner"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 0%"></i>Mochi</span>
+      <button type="button" data-day="3" aria-label="Results Day 3">Results</button></div></li><li class="race"><a class="thumb" href="https://www.youtube.com/watch?v=zcSAciY-WnY" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">4</span><img src="thumbs/zcSAciY-WnY.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><div><b><a href="https://www.youtube.com/watch?v=zcSAciY-WnY" target="_blank" rel="noopener" aria-label="Day 4 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 4</a></b><small>Fri, 18 Dec</small>
+      <span class="winner"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 50%"></i>Pudding</span>
+      <button type="button" data-day="4" aria-label="Results Day 4">Results</button></div></li><li class="race"><a class="thumb" href="https://www.youtube.com/watch?v=OAZ2b6PeJu0" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">5</span><img src="thumbs/OAZ2b6PeJu0.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><div><b><a href="https://www.youtube.com/watch?v=OAZ2b6PeJu0" target="_blank" rel="noopener" aria-label="Day 5 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 5</a></b><small>Sat, 19 Dec</small>
+      <span class="winner"><i aria-hidden="true" class="ball " style="background-position:100% 50%"></i>Gummy</span>
+      <button type="button" data-day="5" aria-label="Results Day 5">Results</button></div></li><li class="race"><a class="thumb" href="https://www.youtube.com/watch?v=02QKDKthBPQ" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="blank">6</span><img src="thumbs/02QKDKthBPQ.jpg" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"></a><div><b><a href="https://www.youtube.com/watch?v=02QKDKthBPQ" target="_blank" rel="noopener" aria-label="Day 6 · Watch on YouTube"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg>Day 6</a></b><small>Sun, 20 Dec</small>
+      <span class="winner"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 100%"></i>Bernard</span>
+      <button type="button" data-day="6" aria-label="Results Day 6">Results</button></div></li></ol></section><div class="wrap layout"><section id="standings"><div class="bar"><h2>Standings</h2>
+      <button type="button" class="button" data-rules>How scoring works</button></div>
     
-    <div class="panel board"><table>
-    <thead><tr><th>#</th><th>Racer</th><th class="stat" aria-label="Day wins"><span>Day wins</span><abbr title="Day wins">DW</abbr></th><th class="stat" aria-label="Race wins"><span>Race wins</span><abbr title="Race wins">RW</abbr></th><th class="stat" aria-label="Podiums"><span>Podiums</span><abbr title="Podiums">P</abbr></th><th>Points</th></tr></thead>
-    <tbody><tr class="pos1"><td><b>1</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 100%"></i>Bernard</th>
-    <td class="stat">1</td><td class="stat">7</td><td class="stat">18</td><td class="pts">87</td></tr><tr class="pos2"><td><b>2</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 0%"></i>Mochi</th>
-    <td class="stat">2</td><td class="stat">8</td><td class="stat">24</td><td class="pts">84</td></tr><tr class="pos3"><td><b>3</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 50%"></i>Bubbles</th>
-    <td class="stat">1</td><td class="stat">7</td><td class="stat">19</td><td class="pts">79</td></tr><tr class="pos4"><td><b>4</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:0% 0%"></i>Bolt</th>
-    <td class="stat">1</td><td class="stat">8</td><td class="stat">18</td><td class="pts">77</td></tr><tr class="pos5"><td><b>5</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:0% 100%"></i>Blob</th>
-    <td class="stat">0</td><td class="stat">8</td><td class="stat">23</td><td class="pts">77</td></tr><tr class="pos6"><td><b>6</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:100% 50%"></i>Gummy</th>
-    <td class="stat">1</td><td class="stat">6</td><td class="stat">15</td><td class="pts">67</td></tr><tr class="pos7"><td><b>7</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 50%"></i>Pudding</th>
-    <td class="stat">1</td><td class="stat">5</td><td class="stat">23</td><td class="pts">65</td></tr><tr class="pos8"><td><b>8</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 0%"></i>Jelly</th>
-    <td class="stat">0</td><td class="stat">5</td><td class="stat">14</td><td class="pts">47</td></tr><tr class="pos9"><td><b>9</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 100%"></i>Bubblegum</th>
-    <td class="stat">0</td><td class="stat">6</td><td class="stat">17</td><td class="pts">45</td></tr><tr class="pos10"><td><b>10</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:0% 50%"></i>Wobble</th>
-    <td class="stat">0</td><td class="stat">5</td><td class="stat">19</td><td class="pts">45</td></tr><tr class="pos11"><td><b>11</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:100% 100%"></i>Snail</th>
-    <td class="stat">0</td><td class="stat">2</td><td class="stat">14</td><td class="pts">36</td></tr><tr class="pos12"><td><b>12</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:100% 0%"></i>Turbo</th>
-    <td class="stat">0</td><td class="stat">3</td><td class="stat">6</td><td class="pts">19</td></tr></tbody></table></div>
-    <p class="legend"><b>DW</b> Day wins · <b>RW</b> Race wins · <b>P</b> Podiums</p></section><aside id="days"><div class="section-title"><h2>Race days</h2><span class="count">7 / 7</span></div>
-    <div class="panel schedule"><button class="fixture ready" data-day="1"><span class="play" aria-hidden="true">≡</span><b>Day 1</b><span class="winner"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 50%"></i>Bubbles</span><span class="arrow">›</span></button><button class="fixture ready" data-day="2"><span class="play" aria-hidden="true">≡</span><b>Day 2</b><span class="winner"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 0%"></i>Mochi</span><span class="arrow">›</span></button><button class="fixture ready" data-day="3"><span class="play" aria-hidden="true">≡</span><b>Day 3</b><span class="winner"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 0%"></i>Mochi</span><span class="arrow">›</span></button><button class="fixture ready" data-day="4"><span class="play" aria-hidden="true">≡</span><b>Day 4</b><span class="winner"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 50%"></i>Pudding</span><span class="arrow">›</span></button><button class="fixture ready" data-day="5"><span class="play" aria-hidden="true">≡</span><b>Day 5</b><span class="winner"><i aria-hidden="true" class="ball " style="background-position:100% 50%"></i>Gummy</span><span class="arrow">›</span></button><button class="fixture ready" data-day="6"><span class="play" aria-hidden="true">≡</span><b>Day 6</b><span class="winner"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 100%"></i>Bernard</span><span class="arrow">›</span></button><button class="fixture ready" data-day="7"><span class="play" aria-hidden="true">≡</span><b>Day 7 · Final</b><span class="winner"><i aria-hidden="true" class="ball " style="background-position:0% 0%"></i>Bolt</span><span class="arrow">›</span></button></div>
+    <div class="board"><table><thead><tr><th>#</th><th>Racer</th><th class="day"><abbr title="Place on Day 1">D1</abbr></th><th class="day"><abbr title="Place on Day 2">D2</abbr></th><th class="day"><abbr title="Place on Day 3">D3</abbr></th><th class="day"><abbr title="Place on Day 4">D4</abbr></th><th class="day"><abbr title="Place on Day 5">D5</abbr></th><th class="day"><abbr title="Place on Day 6">D6</abbr></th><th class="day"><abbr title="Place on Day 7">D7</abbr></th>
+      <th class="stat" aria-label="Day wins"><span>Day wins</span><abbr title="Day wins">DW</abbr></th><th class="stat" aria-label="Race wins"><span>Race wins</span><abbr title="Race wins">RW</abbr></th><th class="stat" aria-label="Podiums"><span>Podiums</span><abbr title="Podiums">P</abbr></th><th>Points</th></tr></thead>
+    <tbody><tr class="pos1"><td><b>1</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 100%"></i>Bernard</th><td class="day"><span class="p12">12</span></td><td class="day"><span class="p2">2</span></td><td class="day"><span class="p7">7</span></td><td class="day"><span class="p3">3</span></td><td class="day"><span class="p6">6</span></td><td class="day"><span class="p1">1</span></td><td class="day"><span class="p3">3</span></td>
+      <td class="stat">1</td><td class="stat">7</td><td class="stat">18</td><td class="pts">87</td></tr><tr class="pos2"><td><b>2</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 0%"></i>Mochi</th><td class="day"><span class="p9">9</span></td><td class="day"><span class="p1">1</span></td><td class="day"><span class="p1">1</span></td><td class="day"><span class="p9">9</span></td><td class="day"><span class="p8">8</span></td><td class="day"><span class="p4">4</span></td><td class="day"><span class="p4">4</span></td>
+      <td class="stat">2</td><td class="stat">8</td><td class="stat">24</td><td class="pts">84</td></tr><tr class="pos3"><td><b>3</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 50%"></i>Bubbles</th><td class="day"><span class="p1">1</span></td><td class="day"><span class="p3">3</span></td><td class="day"><span class="p3">3</span></td><td class="day"><span class="p7">7</span></td><td class="day"><span class="p2">2</span></td><td class="day"><span class="p12">12</span></td><td class="day"><span class="p12">12</span></td>
+      <td class="stat">1</td><td class="stat">7</td><td class="stat">19</td><td class="pts">79</td></tr><tr class="pos4"><td><b>4</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:0% 0%"></i>Bolt</th><td class="day"><span class="p4">4</span></td><td class="day"><span class="p11">11</span></td><td class="day"><span class="p6">6</span></td><td class="day"><span class="p2">2</span></td><td class="day"><span class="p4">4</span></td><td class="day"><span class="p11">11</span></td><td class="day"><span class="p1">1</span></td>
+      <td class="stat">1</td><td class="stat">8</td><td class="stat">18</td><td class="pts">77</td></tr><tr class="pos5"><td><b>5</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:0% 100%"></i>Blob</th><td class="day"><span class="p8">8</span></td><td class="day"><span class="p6">6</span></td><td class="day"><span class="p2">2</span></td><td class="day"><span class="p4">4</span></td><td class="day"><span class="p5">5</span></td><td class="day"><span class="p3">3</span></td><td class="day"><span class="p5">5</span></td>
+      <td class="stat">0</td><td class="stat">8</td><td class="stat">23</td><td class="pts">77</td></tr><tr class="pos6"><td><b>6</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:100% 50%"></i>Gummy</th><td class="day"><span class="p7">7</span></td><td class="day"><span class="p5">5</span></td><td class="day"><span class="p4">4</span></td><td class="day"><span class="p10">10</span></td><td class="day"><span class="p1">1</span></td><td class="day"><span class="p6">6</span></td><td class="day"><span class="p8">8</span></td>
+      <td class="stat">1</td><td class="stat">6</td><td class="stat">15</td><td class="pts">67</td></tr><tr class="pos7"><td><b>7</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 50%"></i>Pudding</th><td class="day"><span class="p10">10</span></td><td class="day"><span class="p8">8</span></td><td class="day"><span class="p12">12</span></td><td class="day"><span class="p1">1</span></td><td class="day"><span class="p7">7</span></td><td class="day"><span class="p5">5</span></td><td class="day"><span class="p2">2</span></td>
+      <td class="stat">1</td><td class="stat">5</td><td class="stat">23</td><td class="pts">65</td></tr><tr class="pos8"><td><b>8</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 0%"></i>Jelly</th><td class="day"><span class="p5">5</span></td><td class="day"><span class="p4">4</span></td><td class="day"><span class="p9">9</span></td><td class="day"><span class="p12">12</span></td><td class="day"><span class="p3">3</span></td><td class="day"><span class="p7">7</span></td><td class="day"><span class="p11">11</span></td>
+      <td class="stat">0</td><td class="stat">5</td><td class="stat">14</td><td class="pts">47</td></tr><tr class="pos9"><td><b>9</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:66.66666666666667% 100%"></i>Bubblegum</th><td class="day"><span class="p11">11</span></td><td class="day"><span class="p9">9</span></td><td class="day"><span class="p8">8</span></td><td class="day"><span class="p6">6</span></td><td class="day"><span class="p9">9</span></td><td class="day"><span class="p2">2</span></td><td class="day"><span class="p6">6</span></td>
+      <td class="stat">0</td><td class="stat">6</td><td class="stat">17</td><td class="pts">45</td></tr><tr class="pos10"><td><b>10</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:0% 50%"></i>Wobble</th><td class="day"><span class="p2">2</span></td><td class="day"><span class="p7">7</span></td><td class="day"><span class="p5">5</span></td><td class="day"><span class="p11">11</span></td><td class="day"><span class="p10">10</span></td><td class="day"><span class="p10">10</span></td><td class="day"><span class="p7">7</span></td>
+      <td class="stat">0</td><td class="stat">5</td><td class="stat">19</td><td class="pts">45</td></tr><tr class="pos11"><td><b>11</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:100% 100%"></i>Snail</th><td class="day"><span class="p3">3</span></td><td class="day"><span class="p10">10</span></td><td class="day"><span class="p10">10</span></td><td class="day"><span class="p5">5</span></td><td class="day"><span class="p11">11</span></td><td class="day"><span class="p9">9</span></td><td class="day"><span class="p9">9</span></td>
+      <td class="stat">0</td><td class="stat">2</td><td class="stat">14</td><td class="pts">36</td></tr><tr class="pos12"><td><b>12</b></td><th scope="row"><i aria-hidden="true" class="ball " style="background-position:100% 0%"></i>Turbo</th><td class="day"><span class="p6">6</span></td><td class="day"><span class="p12">12</span></td><td class="day"><span class="p11">11</span></td><td class="day"><span class="p8">8</span></td><td class="day"><span class="p12">12</span></td><td class="day"><span class="p8">8</span></td><td class="day"><span class="p10">10</span></td>
+      <td class="stat">0</td><td class="stat">3</td><td class="stat">6</td><td class="pts">19</td></tr></tbody></table></div>
+    <p class="legend"><b>DW</b> Day wins · <b>RW</b> Race wins · <b>P</b> Podiums</p></section><aside><div class="champ"><i aria-hidden="true" class="ball " style="background-position:33.333333333333336% 100%"></i><div><span>Champion</span><strong>Bernard</strong>
+      <p>3 points ahead of Mochi</p></div></div>
     <div class="guide"><h3>How the marble race works</h3>
-    <p class="fine">Twelve jelly marbles race through ten factory obstacle courses per day. Soft body physics lets them bounce, stretch and squeeze through narrow gaps. The daily standings decide how many Cup points each marble earns. The highest total after seven days wins.</p>
-    <h3>Tournament replays</h3>
-    <div class="replays"><b>Day 1</b>
-    
-    <a class="replay" href="https://www.youtube.com/watch?v=oWvBClJpDwQ" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/Ffj2zAmZd94" target="_blank" rel="noopener">Short ↗</a><a class="replay" href="https://www.youtube.com/shorts/NE_qDlBgOXc" target="_blank" rel="noopener">Short2 ↗</a></div><div class="replays"><b>Day 2</b>
-    
-    <a class="replay" href="https://www.youtube.com/watch?v=wVwdSEH90MY" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/g9LEqVmIb1o" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 3</b>
-    
-    <a class="replay" href="https://www.youtube.com/watch?v=DL4GV63tmQk" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/VtC8y5WFv40" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 4</b>
-    
-    <a class="replay" href="https://www.youtube.com/watch?v=zcSAciY-WnY" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/Dn4vRdmN4AA" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 5</b>
-    
-    <a class="replay" href="https://www.youtube.com/watch?v=OAZ2b6PeJu0" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/RycLDSjaaGY" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 6</b>
-    
-    <a class="replay" href="https://www.youtube.com/watch?v=02QKDKthBPQ" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/i4tHnApvsA4" target="_blank" rel="noopener">Short ↗</a></div><div class="replays"><b>Day 7</b>
-    
-    <a class="replay" href="https://www.youtube.com/watch?v=veZ7RYfEj60" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="replay" href="https://www.youtube.com/shorts/soECcLYzrOM" target="_blank" rel="noopener">Short ↗</a></div></div></aside></div></div></main>
+    <p>Twelve jelly marbles race through ten factory obstacle courses per day. Soft body physics lets them bounce, stretch and squeeze through narrow gaps. The daily standings decide how many Cup points each marble earns. The highest total after seven days wins.</p></div></aside></div></main>
 <dialog id="detail" aria-labelledby="modalName"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="body"></div></dialog>
-<footer class="wrap" style="flex-wrap:wrap;gap:12px"><b>Duwag Simulations</b><a href="https://librecounter.org/amazonasmann.github.io/show" rel="noreferrer">Page views · LibreCounter ↗</a><a href="https://www.youtube.com/@DuwagSimulations">YouTube ↗</a></footer>
-<div class="wrap" id="views-setting" hidden style="padding-bottom:24px;color:var(--muted);font-size:14px">
-  <button type="button" style="text-decoration:underline;text-underline-offset:3px"></button>
-</div>
+<footer><div class="wrap"><b>Duwag Simulations</b><nav><a href="archive.html">All race weeks</a><a href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener">YouTube</a><a href="https://librecounter.org/amazonasmann.github.io/show" rel="noreferrer">Page views · LibreCounter</a></nav>
+<div id="views-setting" hidden><button type="button"></button></div></div></footer>
 <script id="cup-views">
 (()=>{
   if (location.origin !== 'https://amazonasmann.github.io' || !location.pathname.startsWith('/duwag-weekly-cup/')) return;

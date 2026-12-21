@@ -21,10 +21,10 @@ export function publicIds(xml,channel){
 // establish that an older video has been withdrawn.
 export function mergeReleases(data,queue,ids,now){
   const out=structuredClone(data);
-  for(const {number,mainAt,shortAt,day} of queue){
+  for(const {number,start,mainAt,shortAt,day} of queue){
     if(!(mainAt<=now) || !ids.has(day.video))continue;
     let cup=out.cups.find(c=>c.number===number);
-    if(!cup){cup={number,days:[],standings:[]};out.cups.push(cup)}
+    if(!cup){cup={number,...(start?{start}:{}),days:[],standings:[]};out.cups.push(cup)}
     let entry=cup.days.find(d=>d.day===day.day);
     if(entry && entry.video!==day.video)throw Error('Cup day already assigned');
     if(!entry){

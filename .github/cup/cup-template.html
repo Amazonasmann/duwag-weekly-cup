@@ -18,27 +18,36 @@
 <meta property="og:image:alt" content="Duwag Weekly Cup">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{{structured}}</script>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1d33" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c1415">
+<script id="cup-season">
+// Winter is the default look until New Year's Day 2027 in Berlin. Afterwards it stays available via the snowflake button.
+window.defaultSeason=()=>Date.now()<Date.UTC(2026,11,31,23)?'winter':'factory';
+{
+  let saved;
+  try { saved=localStorage.getItem('duwag-weekly-cup.season'); } catch {}
+  document.documentElement.dataset.season=['winter','factory'].includes(saved)?saved:defaultSeason();
+}
+</script>
 <link rel="icon" href="logo.webp">
 <link rel="preload" href="BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body data-page="{{page}}">
-<header><div class="wrap bar">
-<a class="brand" href="{{home}}"><img src="logo.webp" width="38" height="38" alt="">Duwag Simulations</a>
-<nav><a class="archive-link" href="{{navUrl}}">{{navLabel}}</a><a id="lang" href="{{alternate}}" hreflang="{{other}}" aria-label="{{switch}}">{{label}}</a>
-<a class="yt" href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="5" fill="#ef2028"/><path d="M9 4.5v7L15 8Z" fill="white"/></svg>YouTube</a></nav>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap">
+<a class="brand" href="{{home}}"><img src="logo.webp" width="40" height="40" alt=""><span>Duwag Simulations</span></a>
+<nav><a href="{{navUrl}}">{{navLabel}}</a>
+<button type="button" id="season" aria-pressed="false" aria-label="{{seasonLabel}}" title="{{seasonLabel}}"><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 1V23M9 3L12 6 15 3M9 21L12 18 15 21M2.5 6.5L21.5 17.5M2.7 10L6.8 9 5.7 4.9M18.3 19.1L17.2 15 21.3 14M2.5 17.5L21.5 6.5M2.7 14L6.8 15 5.7 19.1M18.3 4.9L17.2 9 21.3 10"/></svg></button>
+<a id="lang" href="{{alternate}}" hreflang="{{other}}" aria-label="{{switch}}">{{label}}</a>
+<a class="yt" href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener" aria-label="YouTube"><svg width="24" height="17" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f3202c"/><path d="M27 13.5v21L45.5 24Z" fill="#fff"/></svg><span>YouTube</span></a></nav>
 </div></header>
-<aside class="wrap" id="views-notice" role="status" hidden style="padding:12px 0;text-align:center;border-bottom:1px solid var(--line)"></aside>
-<main id="app">{{content}}</main>
+<aside class="wrap" id="views-notice" role="status" hidden></aside>
+<main id="app" data-rev="{{rev}}">{{content}}</main>
 <dialog id="detail" aria-labelledby="modalName"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="body"></div></dialog>
-<footer class="wrap" style="flex-wrap:wrap;gap:12px"><b>Duwag Simulations</b><a href="https://librecounter.org/amazonasmann.github.io/show" rel="noreferrer">{{stats}} · LibreCounter ↗</a><a href="https://www.youtube.com/@DuwagSimulations">YouTube ↗</a></footer>
-<div class="wrap" id="views-setting" hidden style="padding-bottom:24px;color:var(--muted);font-size:14px">
-  <button type="button" style="text-decoration:underline;text-underline-offset:3px"></button>
-</div>
+<footer><div class="wrap"><b>Duwag Simulations</b><nav><a href="{{archiveUrl}}">{{archiveLabel}}</a><a href="https://www.youtube.com/@DuwagSimulations" target="_blank" rel="noopener">YouTube</a><a href="https://librecounter.org/amazonasmann.github.io/show" rel="noreferrer">{{stats}} · LibreCounter</a></nav>
+<div id="views-setting" hidden><button type="button"></button></div></div></footer>
 <script id="cup-views">
 (()=>{
   if (location.origin !== 'https://amazonasmann.github.io' || !location.pathname.startsWith('/duwag-weekly-cup/')) return;

@@ -4,6 +4,7 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {renderPages} from './cup-html.mjs';
 import {decodeQueue,publicIds,mergeReleases,pending} from './cup-cloud.mjs';
 import {CHANNEL} from './cup-metadata.mjs';
+import {assets,fetchThumbs} from './cup-assets.mjs';
 
 const original=JSON.parse(fs.readFileSync('standings.json','utf8'));
 const event=process.env.GITHUB_EVENT_NAME;
@@ -43,8 +44,9 @@ for(const [file,text] of Object.entries(pages)){
   fs.writeFileSync('_site/'+file,text);
   if(changed)fs.writeFileSync(file,text);
 }
-for(const file of ['app.js','view.js','style.css','logo.webp','racers.webp','trophy.webp','BarlowCondensed-ExtraBold.ttf','OFL.txt','.nojekyll']){
+for(const file of assets){
   fs.copyFileSync(file,'_site/'+file);
 }
+console.log('Preview images:',await fetchThumbs(data,'_site/thumbs/'));
 console.log('Public days:',data.cups.flatMap(c=>c.days).length);
 fs.appendFileSync(process.env.GITHUB_OUTPUT,'publish=true\nchanged='+changed+'\n');
