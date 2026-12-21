@@ -32,6 +32,18 @@ h1{font-size:clamp(72px,8.5vw,112px);letter-spacing:-.028em;line-height:1;transf
 h1 em{font-style:normal;color:var(--gold)}
 .facts{color:#e0e9fa;gap:13px;font-size:16px;font-weight:600}
 .facts i{width:4px;height:4px;border-radius:50%;background:#ffcb46}
+.winter{background:radial-gradient(ellipse at 18% 110%,#073c5e,transparent 58%),#041329;position:relative}
+.winter::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(circle at 30px 28px,#c3efff99 1px,transparent 2px) 0 0/193px 137px,
+ radial-gradient(circle at 81px 13px,#b6e4ff73 1px,transparent 1.5px) 0 0/127px 99px,
+ radial-gradient(circle at 50% 70%,#dbf7ff47 1px,transparent 3px) 0 0/242px 166px}
+.winter .series{color:#99e8ff}
+.featured,.featured a{display:flex;align-items:center;gap:12px}
+.featured{margin-top:20px}
+.featured a{justify-content:center;min-height:44px;padding:8px 18px;font-size:15px;line-height:1.25;font-weight:700;border-radius:8px;border:1px solid #8bbad2;background:#091d38}
+.featured a:first-child{background:var(--gold);border-color:transparent;color:#081831}
+.featured svg{flex-shrink:0}
+.featured a:hover{background:#fff;color:#091934}
 .strip{min-height:75px;border-bottom:1px solid #dae1ec;gap:26px}
 .strip strong,.strip select{font-size:24px;white-space:nowrap}
 .strip select{padding:4px 10px 4px 0;background:none;border:0}
@@ -70,7 +82,8 @@ td:first-child b{display:inline-grid;place-items:center;width:26px;height:26px;b
 .pending,.play{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:grid;place-items:center}
 .pending{border:2px dashed #cfd7e2}
 .play{background:var(--ink);color:var(--gold);font-size:11px;padding-left:2px}
-.fixture b{margin-right:auto;white-space:nowrap}
+.fixture b{margin-right:auto;white-space:nowrap;text-align:left}
+.fixture b small{display:block;color:var(--muted);font-size:12px;line-height:1.2;text-align:left;white-space:normal;margin-top:3px;overflow-wrap:anywhere}
 .fixture:not(.ready) span:last-child{font-size:13px;color:var(--muted)}
 .winner{font-size:14px;font-weight:600;gap:5px}
 .winner i{width:30px}
@@ -106,6 +119,23 @@ dialog{padding:18px 10px}.close{right:7px;top:12px}dialog p{font-size:14px}.choo
 }
 @media(max-width:480px){.scene{width:74vw;right:-16vw;top:14px;height:42vw}.stage{height:calc(42vw + 76px);padding-top:10vw}.facts{top:calc(32vw + 28px)}h1{font-size:10.4vw}.status:has(b){font-size:0}.status b{font-size:12px}.progress{max-width:130px}.strip{justify-content:space-between}}
 @media(max-width:365px){tbody th i{width:25px!important}.facts{font-size:12px}.chooser{gap:3px}.watch{font-size:12px}}
+@media(max-width:1020px){
+ .featured{margin-top:12px}
+ .featured a{font-size:14px;padding:7px 12px;gap:8px}
+ .stage:has(.featured) h1{margin-bottom:10px}
+}
+@media(max-width:650px){
+ .stage:has(.featured){height:auto;padding-bottom:18px}
+ .featured{gap:8px;justify-content:center}
+ .featured a{font-size:13px;padding:8px 10px}
+ .featured a:last-child{white-space:nowrap}
+ .stage:has(.featured) .facts{position:static;margin-top:calc(115px - 10.3vw)}
+ .winter .series svg{width:16px;height:16px}
+}
+@media(max-width:480px){
+ .stage:has(.featured) .facts{margin-top:calc(21.6vw - 6px)}
+ .series{letter-spacing:1.5px}
+}
 
 .legend,.stat abbr{display:none}
 .status span{margin-left:7px;font-size:16px}

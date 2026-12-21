@@ -20,14 +20,15 @@ function modal(html){
 }
 function rules(){
   modal(`<h2 id="modalName">${t('Scoring','Punktesystem')}</h2>
-  <p>${t('Each day, 12 marbles compete in 10 races. Race points decide the daily order. The daily order then awards Cup points using the same scale.','Jeden Tag fahren 12 Murmeln in 10 Rennen um Punkte. Die Rennpunkte ergeben die Tageswertung. Für die Platzierung in der Tageswertung gibt es nach derselben Skala Cup-Punkte.')}</p>
+  <p>${t('Each day, 12 marbles compete in a tournament. Race points decide the daily order. The daily order then awards Cup points using the same scale.','Jeden Tag fahren 12 Murmeln in einem Turnier um Punkte. Die Rennpunkte ergeben die Tageswertung. Für die Platzierung in der Tageswertung gibt es nach derselben Skala Cup-Punkte.')}</p>
   <div class="points">${data.points.map((p,i)=>`<div>#${i+1}<b>${p}</b></div>`).join('')}</div>
   <p>${t('After seven days the most Cup points win. Ties are broken by day wins, then race wins, then race podiums, then alphabetical order.','Nach sieben Tagen gewinnt die Murmel mit den meisten Cup-Punkten. Bei Gleichstand zählen zuerst Tagessiege, dann Rennsiege, dann Podestplätze in den Rennen und zuletzt der Name in alphabetischer Reihenfolge.')}</p>`);
 }
 function details(){
   const d=activeDay, r=d.races[race];
-  const rows=r?r.finish.map(([name,ms,pts])=>({name,score:time(ms),pts})):d.rows;
+  const rows=r?r.finish.map(([name,ms,pts,hall])=>({name,score:time(ms,hall),pts})):d.rows;
   modal(`<h2 id="modalName">Cup #${num(cup.number)} · ${dayText(d.day)}</h2>
+  ${d.winter?`<p>Winter Express · ${t(d.winter.name,d.winter.de)}</p>`:''}
   <div class="chooser"><label>${t('Results','Ergebnisse')} <select id="race">
   <option value="-1">${t('Day results','Tageswertung')}</option>
   ${d.races.map((_,i)=>`<option value="${i}" ${i===race?'selected':''}>${t('Race','Rennen')} ${i+1}</option>`).join('')}</select></label>
