@@ -99,6 +99,14 @@ window.defaultSeason=()=>Date.now()<Date.UTC(2026,11,31,23)?'winter':'factory';
   const page = /^\d{3,5}-[1-7]$/.test(source) && document.body.dataset.page === 'home'
     ? '{{site}}youtube-' + source
     : '{{url}}';
+// Count each page once per browser and UTC day, so reloads add nothing. Only today's pages are kept.
+  try {
+    const today=new Date().toISOString().slice(0,10);
+    const [day,...counted]=(localStorage.getItem('duwag-weekly-cup.counted')||'').split(' ');
+    const seen=day===today?counted:[];
+    if (seen.includes(page)) return;
+    localStorage.setItem('duwag-weekly-cup.counted',[today,...seen,page].join(' '));
+  } catch { return; }
   fetch('https://librecounter.org/count?url=' + encodeURIComponent(page), {
     mode:'no-cors', cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true
   }).catch(() => {});
