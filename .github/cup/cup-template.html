@@ -21,8 +21,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0c1415">
 <script id="cup-season">
-// Winter is the default look until New Year's Day 2027 in Berlin. Afterwards it stays available via the snowflake button.
-window.defaultSeason=()=>Date.now()<Date.UTC(2026,11,31,23)?'winter':'factory';
+// Keep winter through the final race day, 4 January 2027 in Berlin.
+window.defaultSeason=()=>Date.now()<Date.UTC(2027,0,4,23)?'winter':'factory';
 {
   let saved;
   try { saved=localStorage.getItem('duwag-weekly-cup.season'); } catch {}

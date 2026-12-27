@@ -80,6 +80,8 @@ export function cupView(data,selected,de){
   // The feed may confirm an earlier day later. Only feature a published race of this Cup.
   const latest=cup.days.reduce((last,d)=>!last||d.day>last.day?d:last,null);
   const winter=cup.days.some(d=>d.winter);
+  // Both the browser and Pages can derive the format from released races alone.
+  const single=started && cup.days.every(d=>d.winter && d.races.length===1);
   const dayName=n=>n===7?t('Day 7 · Final','Tag 7 · Finale'):dayText(n);
 
   const hero=`<div class="art" aria-hidden="true"></div>
@@ -102,15 +104,18 @@ export function cupView(data,selected,de){
   const card=n=>{
     const d=cup.days.find(row=>row.day===n), big=d&&d===latest;
     if(!d)return `<li class="race soon"><span class="thumb"><span class="blank" aria-hidden="true">${n}</span></span><div><b>${dayName(n)}</b><small>${[shortDate(cup,n,de),t('Upcoming','Ausstehend')].filter(Boolean).join(' · ')}</small></div></li>`;
+    const results=`<button type="button" data-day="${n}" aria-label="${t('Results','Ergebnisse')} ${dayText(n)}">${t('Results','Ergebnisse')}</button>`;
+    const short=single && d.shorts[0];
     return `<li class="race${big?' big':''}">${video(d,big)}<div>${title(d,dayName(n))}<small>${[shortDate(cup,n,de),theme(d)].filter(Boolean).join(' · ')}</small>
       <span class="winner">${icon(d.rows[0].name)}${d.rows[0].name}</span>
-      <button type="button" data-day="${n}" aria-label="${t('Results','Ergebnisse')} ${dayText(n)}">${t('Results','Ergebnisse')}</button></div></li>`;
+      ${short?`<div class="race-links">${results}<a href="https://www.youtube.com/shorts/${short}" target="_blank" rel="noopener" aria-label="Short · ${dayText(n)}">Short</a></div>`:results}</div></li>`;
   };
   const videos=started?`<section class="wrap" id="days"><div class="bar"><h2>${t('Watch the races','Die Rennen auf YouTube')}</h2><span>${t(`${cup.days.length} of 7 race days`,`${cup.days.length} von 7 Renntagen`)}</span></div>
     <ol class="races">${[latest.day,...DAYS.filter(n=>n!==latest.day)].map(card).join('')}</ol></section>`:'';
 
   const rows=started?cup.standings:[...data.racers].sort().map(name=>({name}));
-  const labels=[[t('Day wins','Tagessiege'),t('DW','TS')],[t('Race wins','Rennsiege'),t('RW','RS')],[t('Podiums','Podien'),'P']];
+  const labels=[[t('Day wins','Tagessiege'),t('DW','TS'),'cups'],[t('Race wins','Rennsiege'),t('RW','RS'),'wins'],[t('Podiums','Podien'),'P','pod']]
+    .filter(([,,key])=>!single || key!=='wins');
   const place=(name,n)=>{
     const p=1+(cup.days.find(d=>d.day===n)?.rows.findIndex(r=>r.name===name)??-1);
     return `<td class="day">${p?`<span class="p${p}">${p}</span>`:'·'}</td>`;
@@ -121,19 +126,21 @@ export function cupView(data,selected,de){
     <div class="board"><table><thead><tr><th>#</th><th>${t('Racer','Murmel')}</th>${started?DAYS.map(n=>`<th class="day"><abbr title="${t('Place on Day ','Platz an Tag ')+n}">${t('D','T')}${n}</abbr></th>`).join(''):''}
       ${labels.map(([l,s])=>`<th class="stat" aria-label="${l}"><span>${l}</span><abbr title="${l}">${s}</abbr></th>`).join('')}<th>${t('Points','Punkte')}</th></tr></thead>
     <tbody>${rows.map((r,i)=>`<tr class="${started?'pos'+(i+1):''}"><td><b>${started?i+1:'–'}</b></td><th scope="row">${icon(r.name)}${r.name}</th>${started?DAYS.map(n=>place(r.name,n)).join(''):''}
-      <td class="stat">${r.cups??'–'}</td><td class="stat">${r.wins??'–'}</td><td class="stat">${r.pod??'–'}</td><td class="pts">${r.pts??'–'}</td></tr>`).join('')}</tbody></table></div>
+      ${labels.map(([,,key])=>`<td class="stat">${r[key]??'–'}</td>`).join('')}<td class="pts">${r.pts??'–'}</td></tr>`).join('')}</tbody></table></div>
     <p class="legend">${labels.map(([l,s])=>`<b>${s}</b> ${l}`).join(' · ')}</p></section>`;
 
   const second=cup.standings[1], gap=second?leader.pts-second.pts:0;
   const side=`<aside>${leader?`<div class="champ">${icon(leader.name)}<div><span>${status(cup)}</span><strong>${leader.name}</strong>
       <p>${gap?t(`${gap} ${gap===1?'point':'points'} ahead of ${second.name}`,`${gap} ${gap===1?'Punkt':'Punkte'} vor ${second.name}`):t(`Level on points with ${second.name}`,`Punktgleich mit ${second.name}`)}</p></div></div>`:''}
     <div class="guide"><h3>${t('How the marble race works','So läuft das Murmelrennen')}</h3>
-    <p>${winter?t('In Winter Express, all twelve marbles restart every race. Red lift doors mark elimination from that race. All twelve places count toward the daily result. The daily order decides the Cup points.',
+    <p>${single?t('One race a day. Twelve marbles start, but only six reach the fifth hall. Each marble earns Cup points for its place. The highest total after seven days wins.',
+      'Jeden Tag gibt es ein Rennen. Zwölf Murmeln starten, nur sechs erreichen die fünfte Halle. Die Platzierung bestimmt die Cup-Punkte. Wer nach sieben Tagen die meisten Punkte hat, gewinnt.')
+      :winter?t('In Winter Express, all twelve marbles restart every race. Red lift doors mark elimination from that race. All twelve places count toward the daily result. The daily order decides the Cup points.',
       'Im Winter Express starten alle zwölf Murmeln in jedem Rennen neu. Rote Aufzugstüren zeigen das Aus für dieses Rennen. Alle zwölf Plätze zählen für die Tageswertung. Die Tagesplatzierung bestimmt die Cup-Punkte.')
       :t('Twelve jelly marbles race through ten factory obstacle courses per day. Soft body physics lets them bounce, stretch and squeeze through narrow gaps. The daily standings decide how many Cup points each marble earns. The highest total after seven days wins.',
       'Zwölf Murmeln treten an jedem Renntag auf zehn Hindernisbahnen an. Die Physiksimulation lässt sie abprallen, sich verformen und durch enge Lücken quetschen. Die Tageswertung bestimmt die Cup-Punkte. Nach sieben Tagen gewinnt die Murmel mit den meisten Punkten.')}</p></div></aside>`;
 
   const others=data.cups.filter(c=>c!==cup).slice(0,3);
   const more=others.length?`<section class="wrap weeks"><div class="bar"><h2>${t('More race weeks','Weitere Rennwochen')}</h2></div>${others.map(c=>weekPanel(c,data,de,'h3')).join('')}</section>`:'';
-  return {markup:`${hero}${rail}${videos}<div class="wrap layout">${table}${side}</div>${more}`,cup,t,icon,watch,time,num,dayText,theme};
+  return {markup:`${hero}${rail}${videos}<div class="wrap layout">${table}${side}</div>${more}`,cup,single,t,icon,watch,time,num,dayText,theme};
 }

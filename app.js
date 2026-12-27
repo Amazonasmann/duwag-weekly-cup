@@ -32,20 +32,24 @@ function modal(html){
   if(!dialog.open)dialog.showModal();
 }
 function rules(){
-  const {t}=view;
+  const {t,single}=view;
   modal(`<h2 id="modalName">${t('How scoring works','Punktesystem')}</h2>
-  <p>${t('Each day, 12 marbles compete in a tournament. Race points decide the daily order. The daily order then awards Cup points using the same scale.','Jeden Tag fahren 12 Murmeln in einem Turnier um Punkte. Die Rennpunkte ergeben die Tageswertung. Für die Platzierung in der Tageswertung gibt es nach derselben Skala Cup-Punkte.')}</p>
+  <p>${single?t('One race decides each day’s result. All twelve places count, including those of eliminated marbles. The final awards the same points as every other race.',
+    'Ein Rennen entscheidet über den Tagessieg. Alle zwölf Plätze zählen, auch die der ausgeschiedenen Murmeln. Im Finale gibt es genauso viele Punkte wie an den anderen Tagen.')
+    :t('Each day, 12 marbles compete in a tournament. Race points decide the daily order. The daily order then awards Cup points using the same scale.','Jeden Tag fahren 12 Murmeln in einem Turnier um Punkte. Die Rennpunkte ergeben die Tageswertung. Für die Platzierung in der Tageswertung gibt es nach derselben Skala Cup-Punkte.')}</p>
   <div class="points">${data.points.map((p,i)=>`<div>#${i+1}<b>${p}</b></div>`).join('')}</div>
-  <p>${t('After seven days the most Cup points win. Ties are broken by day wins, then race wins, then race podiums, then alphabetical order.','Nach sieben Tagen gewinnt die Murmel mit den meisten Cup-Punkten. Bei Gleichstand zählen zuerst Tagessiege, dann Rennsiege, dann Podestplätze in den Rennen und zuletzt der Name in alphabetischer Reihenfolge.')}</p>`);
+  <p>${single?t('The highest total after seven days wins. Ties are broken by day wins, then podiums, then alphabetical order.',
+    'Nach sieben Tagen gewinnt die Murmel mit den meisten Cup-Punkten. Bei Gleichstand zählen zuerst Tagessiege, dann Podestplätze und zuletzt die alphabetische Reihenfolge der Namen.')
+    :t('After seven days the most Cup points win. Ties are broken by day wins, then race wins, then race podiums, then alphabetical order.','Nach sieben Tagen gewinnt die Murmel mit den meisten Cup-Punkten. Bei Gleichstand zählen zuerst Tagessiege, dann Rennsiege, dann Podestplätze in den Rennen und zuletzt der Name in alphabetischer Reihenfolge.')}</p>`);
 }
 function details(){
-  const {cup,t,icon,watch,time,num,dayText,theme}=view, d=activeDay, r=d.races[race];
+  const {cup,single,t,icon,watch,time,num,dayText,theme}=view, d=activeDay, r=d.races[single?0:race];
   const rows=r?r.finish.map(([name,ms,pts,hall])=>({name,score:time(ms,hall),pts})):d.rows;
   modal(`<h2 id="modalName">Cup #${num(cup.number)} · ${dayText(d.day)}</h2>
   ${d.winter?`<p>Winter Express · ${theme(d)}</p>`:''}
-  ${d.races.length?`<div class="chips" role="group" aria-label="${t('Results','Ergebnisse')}">${[-1,...d.races.keys()].map(i=>
+  ${!single && d.races.length?`<div class="chips" role="group" aria-label="${t('Results','Ergebnisse')}">${[-1,...d.races.keys()].map(i=>
     `<button type="button" data-race="${i}" aria-pressed="${i===race}"${i<0?'':` aria-label="${t('Race','Rennen')} ${i+1}"`}>${i<0?t('Day results','Tageswertung'):i+1}</button>`).join('')}</div>`:''}
-  <div class="bar"><h3>${r?t('Race','Rennen')+' '+(race+1):t('Day results','Tageswertung')}</h3>${watch(d,r?.start)}</div>
+  <div class="bar"><h3>${r&&!single?t('Race','Rennen')+' '+(race+1):t('Day results','Tageswertung')}</h3>${watch(d,r?.start)}</div>
   <table><thead><tr><th>#</th><th>${t('Racer','Murmel')}</th><th>${r?t('Time','Zeit'):t('Race pts','Rennpkt.')}</th><th>${r?t('Points','Punkte'):t('Cup pts','Cuppkt.')}</th></tr></thead>
   <tbody>${rows.map((entry,i)=>`<tr class="pos${i+1}"><td><b>${i+1}</b></td><th scope="row">${icon(entry.name)}${entry.name}</th><td>${entry.score??'–'}</td><td class="pts">${entry.pts}</td></tr>`).join('')}</tbody></table>`);
 }
